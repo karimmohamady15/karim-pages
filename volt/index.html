@@ -48,18 +48,17 @@ nav a:hover{border-color:var(--teal);color:#fff}
 .hero .btn-g{color:#fff;border-color:#4a5f7c}
 .hero .btn-g:hover{border-color:var(--teal)}
 .art{aspect-ratio:1;border-radius:32px;background:linear-gradient(145deg,#1d3a58,#0b1626);border:1px solid #28405e;display:grid;place-items:center;position:relative;overflow:hidden}
-.art svg{width:78%}
+
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .chips span{background:#16263d;border:1px solid #2b4262;color:#bcd0e6;padding:4px 14px;border-radius:999px;font-size:14px}
 .cats{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
-.cat{background:var(--sand);border-radius:var(--r);padding:20px 10px;text-align:center;font-weight:700;border:1px solid transparent;transition:.2s}
+.cat{background:var(--sand);border-radius:var(--r);overflow:hidden;text-align:center;font-weight:700;border:1px solid transparent;transition:.2s;display:block}.cat img{width:100%;aspect-ratio:4/3;object-fit:cover}.cat span{display:block;padding:10px 6px;font-size:16px}
 .cat:hover{border-color:var(--teal);transform:translateY(-3px)}
-.cat svg{width:42px;height:42px;margin:0 auto 8px}
+
 .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .pc{border:1px solid #e3e9f0;border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;background:#fff;transition:.25s}
 .pc:hover{box-shadow:0 16px 32px rgba(14,26,43,.12);transform:translateY(-4px)}
-.pc .im{aspect-ratio:1/.8;display:grid;place-items:center;background:linear-gradient(150deg,#eaf7f5,#f4efe7)}
-.pc .im svg{width:84px;height:84px}
+.pc .im{aspect-ratio:1/.8;overflow:hidden;background:#eaf7f5}.pc .im img{width:100%;height:100%;object-fit:cover;transition:.5s}.pc:hover .im img{transform:scale(1.05)}
 .pc .b{padding:18px;display:flex;flex-direction:column;gap:6px;flex:1}
 .pc h3{font-size:19px}.pc p{color:var(--g);font-size:15px;flex:1}
 .tag{align-self:flex-start;background:var(--navy);color:var(--lime);font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px}
@@ -137,17 +136,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;
   </div>
   <div class="chips"><span>مساعدة في الاختيار</span><span>شرح مبسط للمواصفات</span><span>دعم بعد الشراء</span></div>
  </div>
- <div class="art" role="img" aria-label="رسم لهاتف ولاب توب وسماعة بألوان فولت">
-  <svg viewBox="0 0 320 300" aria-hidden="true">
-   <rect x="60" y="70" width="200" height="130" rx="10" fill="#0b1626" stroke="#12C2B0" stroke-width="3"/>
-   <rect x="72" y="82" width="176" height="106" rx="4" fill="#173d56"/>
-   <path d="M40 212h240l-18 20H58z" fill="#28405e"/>
-   <path d="M90 160l30-30 24 20 40-44 36 34" stroke="#D7F05A" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-   <rect x="222" y="120" width="62" height="110" rx="12" fill="#0b1626" stroke="#D7F05A" stroke-width="3"/>
-   <circle cx="253" cy="218" r="4" fill="#D7F05A"/>
-   <path d="M30 120a28 28 0 0 1 56 0" stroke="#12C2B0" stroke-width="5" fill="none"/>
-   <rect x="24" y="116" width="14" height="30" rx="6" fill="#12C2B0"/><rect x="78" y="116" width="14" height="30" rx="6" fill="#12C2B0"/>
-  </svg>
+ <div class="art" >
+  <img src="https://images.pexels.com/photos/28940512/pexels-photo-28940512.jpeg?auto=compress&cs=tinysrgb&w=1000&h=1000&fit=crop" width="1000" height="1000" alt="صورة توضيحية لأجهزة منزلية ذكية" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0">
  </div>
 </div></section>
 
@@ -220,7 +210,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;
 </div></section>
 </main>
 <footer><div class="wrap">
- <div><b style="color:#fff;font-size:22px">VOLT فولت</b><br>صفحة عرض تجريبية. المحتوى توضيحي.</div>
+ <div><b style="color:#fff;font-size:22px">VOLT فولت</b><br>صفحة عرض تجريبية. المحتوى توضيحي. الصور من Pexels (ترخيص مجاني) وهي لأغراض التوضيح فقط.</div>
  <div class="soc"><span>فيسبوك (قريباً)</span><span>إنستغرام (قريباً)</span><span>تيك توك (قريباً)</span></div>
 </div></footer>
 <button class="btn btn-p fab" data-wa="مرحباً فولت، أريد الاستفسار.">واتساب</button>
@@ -245,11 +235,12 @@ var I={
  audio:ic('<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.500"/><rect x="17" y="14" width="4" height="7" rx="1.500"/>'),
  game:ic('<rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.500 12.500h5M16 11h.01M18.500 14h.01"/>'),
  plug:ic('<path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4"/>')};
-var CATS=[['هواتف','phone'],['لاب توب','laptop'],['أجهزة منزلية ذكية','home'],['سماعات وصوتيات','audio'],['ألعاب','game'],['إكسسوارات وشواحن','plug']];
-var PRODS=[['هاتف ذكي','للاستخدام اليومي والتصوير والتطبيقات.','phone'],['لاب توب للعمل والدراسة','خيارات تناسب الكتابة والتصميم والمذاكرة.','laptop'],['سماعة لاسلكية','صوت مريح للموسيقى والمكالمات.','audio'],['كاميرا مراقبة منزلية','متابعة المنزل من هاتفك.','home'],['وحدة تحكم للألعاب','ترفيه للأسرة والأصدقاء.','game'],['شاحن وكابلات','شحن آمن لأجهزتك.','plug'],['ساعة ذكية','متابعة الإشعارات والنشاط اليومي.','phone'],['راوتر منزلي','اتصال إنترنت أفضل في البيت.','home']];
+var PX=function(i,w,h){return 'https://images.pexels.com/photos/'+i+'/pexels-photo-'+i+'.jpeg?auto=compress&cs=tinysrgb&w='+w+'&h='+h+'&fit=crop'};
+var CATS=[['هواتف',5749999],['لاب توب',8534385],['أجهزة منزلية ذكية',28940512],['سماعات وصوتيات',3945667],['ألعاب',4235379],['إكسسوارات وشواحن',4219862]];
+var PRODS=[['هاتف ذكي','للاستخدام اليومي والتصوير والتطبيقات.',215582],['لاب توب للعمل والدراسة','خيارات تناسب الكتابة والتصميم والمذاكرة.',8534385],['سماعة لاسلكية','صوت مريح للموسيقى والمكالمات.',3945667],['كاميرا مراقبة منزلية','متابعة المنزل من هاتفك.',24347621],['وحدة تحكم للألعاب','ترفيه للأسرة والأصدقاء.',4235379],['شاحن وكابلات','شحن آمن لأجهزتك.',36012993],['ساعة ذكية','متابعة الإشعارات والنشاط اليومي.',18662969],['راوتر منزلي','اتصال إنترنت أفضل في البيت.',29711663]];
 function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-document.getElementById('catg').innerHTML=CATS.map(function(c){return '<a class="cat" href="#prods">'+I[c[1]]+esc(c[0])+'</a>'}).join('');
-document.getElementById('pg').innerHTML=PRODS.map(function(p){return '<article class="pc"><div class="im">'+I[p[2]]+'</div><div class="b"><span class="tag">مثال تجريبي</span><h3>'+esc(p[0])+'</h3><p>'+esc(p[1])+'</p><button class="btn btn-d sm" data-wa="'+esc('مرحباً فولت، أريد الاستفسار عن: '+p[0])+'">اسأل عن هذا المنتج</button></div></article>'}).join('');
+document.getElementById('catg').innerHTML=CATS.map(function(c){return '<a class="cat" href="#prods"><img src="'+PX(c[1],400,300)+'" width="400" height="300" loading="lazy" alt="'+esc(c[0])+' (صورة توضيحية)"><span>'+esc(c[0])+'</span></a>'}).join('');
+document.getElementById('pg').innerHTML=PRODS.map(function(p){return '<article class="pc"><div class="im"><img src="'+PX(p[2],600,480)+'" width="600" height="480" loading="lazy" alt="'+esc(p[0])+' (صورة توضيحية)"></div><div class="b"><span class="tag">مثال تجريبي</span><h3>'+esc(p[0])+'</h3><p>'+esc(p[1])+'</p><button class="btn btn-d sm" data-wa="'+esc('مرحباً فولت، أريد الاستفسار عن: '+p[0])+'">اسأل عن هذا المنتج</button></div></article>'}).join('');
 
 /* Centralized WhatsApp utility: the only place a WhatsApp URL is built */
 var WA=(function(){
