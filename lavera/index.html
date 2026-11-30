@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LAVÉRA | لافيرا — مساحتك الخاصة للجمال والعناية</title>
+<meta name="description" content="لافيرا صالون تجميل أنيق في مصر. خدمات الشعر والأظافر والبشرة والمكياج والعناية. صفحة عرض تجريبية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--plum:#392438;--rose:#C58E9A;--ivory:#FAF6F1;--champ:#DCC8AD;--mauve:#806777;--char:#302A30;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:'Cairo',system-ui,sans-serif;background:var(--ivory);color:var(--char);line-height:1.8;font-size:17px;overflow-x:hidden}
+h1,h2,h3{font-family:'Reem Kufi','Cairo',serif;color:var(--plum);line-height:1.35;font-weight:700}
+a{color:inherit;text-decoration:none}
+img,svg{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--rose);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1160px,92%);margin-inline:auto}
+section{padding:84px 0}
+.eyebrow{display:inline-block;color:var(--mauve);font-weight:600;letter-spacing:.02em;margin-bottom:10px;font-size:15px}
+.sec-title{font-size:clamp(28px,4vw,42px);margin-bottom:14px}
+.sec-sub{color:var(--mauve);max-width:640px;margin-bottom:44px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 16px 'Cairo',sans-serif;padding:13px 26px;border-radius:999px;border:1.5px solid var(--plum);cursor:pointer;transition:.25s;min-height:48px}
+.btn-primary{background:var(--plum);color:var(--ivory)}
+.btn-primary:hover:not(:disabled){background:#4b3049;transform:translateY(-2px);box-shadow:0 10px 24px rgba(57,36,56,.22)}
+.btn-ghost{background:transparent;color:var(--plum)}
+.btn-ghost:hover{background:var(--champ)}
+.btn:disabled,.btn[aria-disabled=true]{opacity:.55;cursor:not-allowed;background:#d9cfd6;border-style:dashed;border-color:var(--mauve);color:#5d4c59}
+.btn.sm{padding:9px 18px;font-size:15px;min-height:42px}
+/* demo bar */
+.demo{background:var(--char);color:#efe7ea;font-size:14px;padding:8px 0}
+.demo .wrap{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.demo b{color:var(--champ)}
+.seg{display:inline-flex;border:1px solid #6f6370;border-radius:999px;overflow:hidden}
+.seg button{background:none;border:0;color:#efe7ea;font:600 13px 'Cairo';padding:6px 14px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--rose);color:#2a1d2a}
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(250,246,241,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(128,103,119,.18)}
+.hbar{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.logo{font-family:'Reem Kufi';font-size:26px;color:var(--plum);font-weight:700;letter-spacing:.04em;display:flex;align-items:baseline;gap:8px}
+.logo small{font-family:'Cairo';font-size:15px;color:var(--rose);font-weight:600}
+nav ul{display:flex;gap:26px;list-style:none}
+nav a{font-weight:600;color:var(--char);padding:6px 2px;border-bottom:2px solid transparent}
+nav a:hover{border-color:var(--rose)}
+.menu-btn{display:none;background:none;border:1.5px solid var(--plum);border-radius:12px;width:46px;height:46px;cursor:pointer;color:var(--plum)}
+.hcta{display:flex;gap:10px;align-items:center}
+/* hero */
+.hero{padding:56px 0 80px;background:radial-gradient(900px 500px at 85% 0,#f1dfe2 0,transparent 60%),var(--ivory)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(34px,5.4vw,60px);margin:6px 0 18px}
+.hero p.lead{font-size:19px;color:#5b4d58;max-width:520px;margin-bottom:30px}
+.hero .acts{display:flex;gap:14px;flex-wrap:wrap}
+.hero-art{position:relative;aspect-ratio:4/5;border-radius:220px 220px 28px 28px;overflow:hidden;background:linear-gradient(160deg,var(--champ),var(--rose) 60%,var(--mauve));box-shadow:0 30px 60px rgba(57,36,56,.22)}
+.hero-art svg{position:absolute;inset:0;width:100%;height:100%}
+.badge{position:absolute;inset-inline-start:-10px;bottom:40px;background:var(--ivory);border-radius:16px;padding:12px 18px;box-shadow:0 14px 30px rgba(57,36,56,.18);font-weight:600;color:var(--plum);font-size:15px}
+/* strip */
+.strip{background:var(--plum);color:var(--ivory);padding:28px 0}
+.strip ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+.strip li{font-family:'Reem Kufi';font-size:20px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.strip li span{color:var(--champ);font-size:22px}
+/* services */
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.card{background:#fff;border-radius:var(--r);overflow:hidden;border:1px solid rgba(128,103,119,.16);box-shadow:0 8px 24px rgba(57,36,56,.06);display:flex;flex-direction:column;transition:.3s}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 36px rgba(57,36,56,.14)}
+.card .ph{aspect-ratio:4/3;display:grid;place-items:center}.card .ph svg{width:64px;height:64px}
+.card .body{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-size:21px}
+.card p{color:#5b4d58;font-size:15.5px;flex:1}
+/* about */
+.about{background:#fff}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.about-art{aspect-ratio:1;border-radius:28px;background:conic-gradient(from 200deg,var(--champ),var(--rose),var(--mauve),var(--champ));position:relative;overflow:hidden}
+.about-art::after{content:"L";font-family:'Reem Kufi';font-size:180px;color:rgba(250,246,241,.9);position:absolute;inset:0;display:grid;place-items:center}
+.vals{display:grid;gap:12px;margin-top:22px;list-style:none}
+.vals li{padding-inline-start:30px;position:relative}
+.vals li::before{content:"✦";position:absolute;inset-inline-start:0;color:var(--rose)}
+/* offers */
+.offers{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.offer{background:linear-gradient(160deg,#fff,#f6ebe9);border:1px solid var(--champ);border-radius:var(--r);padding:30px;display:flex;flex-direction:column;gap:12px;position:relative}
+.tag{align-self:flex-start;background:var(--champ);color:var(--plum);font-size:13px;font-weight:700;padding:3px 12px;border-radius:999px}
+.offer h3{font-size:24px}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:170px;gap:14px}
+.gal button svg{width:56px;height:56px}.gal button{border:0;border-radius:16px;cursor:pointer;display:grid;place-items:center;font-size:40px;transition:.3s;position:relative;overflow:hidden}
+.gal button:hover{transform:scale(1.02)}
+.gal button span{position:absolute;bottom:10px;inset-inline:10px;font:600 14px 'Cairo';color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.4)}
+.gal .w{grid-column:span 2}.gal .t{grid-row:span 2}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;counter-reset:s}
+.step{background:#fff;border-radius:var(--r);padding:30px;border:1px solid rgba(128,103,119,.16)}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--plum);color:var(--champ);font:700 20px 'Reem Kufi';margin-bottom:14px}
+.note{font-size:14px;color:var(--mauve);margin-top:18px}
+/* testimonials */
+.tests{background:var(--plum);color:var(--ivory)}
+.tests h2{color:var(--ivory)}.tests .sec-sub,.tests .eyebrow{color:var(--champ)}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.tq{background:rgba(250,246,241,.08);border:1px solid rgba(220,200,173,.25);border-radius:var(--r);padding:26px}
+.tq p{margin-bottom:12px}.tq b{color:var(--champ);font-size:14px}
+/* faq */
+details{background:#fff;border:1px solid rgba(128,103,119,.2);border-radius:14px;margin-bottom:12px;padding:0 22px}
+summary{cursor:pointer;font-weight:700;padding:18px 0;list-style:none;display:flex;justify-content:space-between;gap:12px;color:var(--plum)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;color:var(--rose);line-height:1}
+details[open] summary::after{content:"−"}
+details p{padding-bottom:18px;color:#5b4d58}
+/* contact/footer */
+.contact{background:#fff}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.cbox{background:var(--ivory);border-radius:var(--r);padding:30px;border:1px solid var(--champ)}
+.cbox li{list-style:none;margin:10px 0}
+footer{background:var(--char);color:#d8cdd3;padding:44px 0 90px;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center}
+.soc{display:flex;gap:10px;flex-wrap:wrap}
+.soc span{border:1px dashed #8d7d89;border-radius:999px;padding:4px 14px;font-size:13px}
+/* floating */
+.fab{position:fixed;inset-inline-start:18px;bottom:18px;z-index:40;box-shadow:0 12px 28px rgba(57,36,56,.3)}
+/* modal & toast */
+.modal{position:fixed;inset:0;background:rgba(30,20,30,.6);display:none;place-items:center;z-index:100;padding:20px}
+.modal.on{display:grid}
+.mbox{background:var(--ivory);border-radius:20px;max-width:520px;width:100%;padding:28px;max-height:90vh;overflow:auto}
+.mbox h3{margin-bottom:10px}
+.mbox code{display:block;direction:ltr;text-align:left;background:#fff;border:1px solid var(--champ);border-radius:10px;padding:10px;word-break:break-all;font-size:13px;margin:6px 0 12px}
+.toast{position:fixed;inset-inline:16px;bottom:78px;margin-inline:auto;max-width:460px;background:var(--plum);color:#fff;padding:14px 18px;border-radius:14px;z-index:120;display:none;text-align:center;box-shadow:0 14px 30px rgba(0,0,0,.3)}
+.toast.on{display:block}
+.lb-art svg{width:110px;height:110px}.lb-art{aspect-ratio:4/3;border-radius:16px;display:grid;place-items:center;font-size:90px;margin-bottom:14px}
+@media(max-width:1020px){.cards{grid-template-columns:repeat(2,1fr)}.offers,.steps,.tgrid{grid-template-columns:1fr}.gal{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:860px){
+ nav{position:fixed;inset:72px 0 auto 0;background:var(--ivory);border-bottom:1px solid var(--champ);display:none;padding:16px 4%}
+ nav.on{display:block}
+ nav ul{flex-direction:column;gap:6px}nav a{display:block;padding:12px 4px;font-size:18px}
+ .menu-btn{display:grid;place-items:center}.hcta .btn{display:none}
+ .hero-grid,.about-grid,.cgrid{grid-template-columns:1fr}
+ .hero-art{max-width:380px;margin-inline:auto;width:100%}
+ .strip ul{grid-template-columns:repeat(2,1fr)}
+ section{padding:60px 0}
+}
+@media(max-width:520px){.cards{grid-template-columns:1fr}.gal{grid-auto-rows:140px}.logo small{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="demo" role="region" aria-label="شريط إعداد العرض التجريبي">
+ <div class="wrap">
+  <span><b>وضع العرض التجريبي:</b> أداة اختبار لحالات واتساب. لا يتم إرسال أي رسالة حقيقية.</span>
+  <span class="seg" role="group" aria-label="حالة رقم واتساب">
+   <button type="button" data-state="configured" aria-pressed="false">مُفعّل (رقم تجريبي)</button>
+   <button type="button" data-state="placeholder" aria-pressed="true">رقم افتراضي</button>
+   <button type="button" data-state="empty" aria-pressed="false">فارغ</button>
+  </span>
+  <span id="state-label" aria-live="polite">الحالة الحالية: رقم افتراضي (واتساب معطّل)</span>
+ </div>
+</div>
+
+<header>
+ <div class="wrap hbar">
+  <a href="#home" class="logo" aria-label="لافيرا، الرئيسية">LAVÉRA <small>لافيرا</small></a>
+  <nav id="nav" aria-label="القائمة الرئيسية">
+   <ul>
+    <li><a href="#home">الرئيسية</a></li>
+    <li><a href="#services">خدماتنا</a></li>
+    <li><a href="#offers">العروض</a></li>
+    <li><a href="#gallery">معرض الجمال</a></li>
+    <li><a href="#about">من نحن</a></li>
+    <li><a href="#contact">تواصل معنا</a></li>
+   </ul>
+  </nav>
+  <div class="hcta">
+   <button class="btn btn-primary sm" data-wa="مرحباً لافيرا، أرغب في حجز موعد.">احجزي موعدك</button>
+   <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="فتح القائمة">☰</button>
+  </div>
+ </div>
+</header>
+
+<main id="home">
+<section class="hero" style="padding-top:56px">
+ <div class="wrap hero-grid">
+  <div>
+   <span class="eyebrow">مساحتك الخاصة للجمال والعناية</span>
+   <h1>لأن جمالك يستحق لحظة اهتمام</h1>
+   <p class="lead">اكتشفي تجربة مختلفة من العناية والجمال، في أجواء تجمع بين الأناقة والراحة والاهتمام بالتفاصيل.</p>
+   <div class="acts">
+    <button class="btn btn-primary" data-wa="مرحباً لافيرا، أرغب في حجز موعد.">احجزي موعدك</button>
+    <a class="btn btn-ghost" href="#services">اكتشفي خدماتنا</a>
+   </div>
+  </div>
+  <div style="position:relative"><div class="hero-art" role="img" aria-label="رسم تعبيري أنيق لوجه امرأة بخطوط ناعمة بألوان لافيرا">
+   <svg viewBox="0 0 400 500" aria-hidden="true">
+    <defs><radialGradient id="g1" cx="50%" cy="38%" r="60%"><stop offset="0" stop-color="#FAF6F1"/><stop offset="1" stop-color="#DCC8AD"/></radialGradient></defs>
+    <circle cx="200" cy="210" r="120" fill="url(#g1)" opacity=".95"/>
+    <path d="M110 200c0-90 60-130 120-120 60 10 70 70 60 130-8-50-40-70-90-70s-80 20-90 60z" fill="#392438"/>
+    <path d="M120 420c10-90 50-130 80-130s70 40 80 130z" fill="#392438" opacity=".9"/>
+    <path d="M170 215q12 8 24 0M214 215q12 8 24 0" stroke="#392438" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M180 265q22 16 44 0" stroke="#C58E9A" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <circle cx="90" cy="90" r="6" fill="#FAF6F1"/><circle cx="330" cy="130" r="4" fill="#FAF6F1"/><circle cx="310" cy="400" r="8" fill="#FAF6F1" opacity=".7"/>
+   </svg>
+   </div>
+  <span class="badge">عناية بالتفاصيل</span>
+ </div>
+</section>
+
+<div class="strip"><div class="wrap"><ul>
+ <li><span>✦</span>اهتمام بالتفاصيل</li><li><span>✦</span>تجربة مريحة</li><li><span>✦</span>أجواء أنيقة</li><li><span>✦</span>لحظات عناية خاصة</li>
+</ul></div></div>
+
+<section id="services"><div class="wrap">
+ <span class="eyebrow">خدماتنا</span>
+ <h2 class="sec-title">خدمات صُممت لتدلّلي نفسك</h2>
+ <p class="sec-sub">اختاري ما يناسبك، واسألينا عن التفاصيل عبر واتساب.</p>
+ <div class="cards" id="svc"></div>
+</div></section>
+
+<section class="about" id="about"><div class="wrap about-grid">
+ <div class="about-art" role="img" aria-label="تصميم زخرفي بحرف L بألوان لافيرا"></div>
+ <div>
+  <span class="eyebrow">من نحن</span>
+  <h2 class="sec-title">الجمال يبدأ من لحظتك الخاصة</h2>
+  <p>في لافيرا نؤمن أن العناية بالنفس وقت تستحقه كل امرأة. نصمم التجربة لتكون هادئة ومريحة، ونهتم بتفضيلاتك الشخصية في كل خطوة.</p>
+  <ul class="vals">
+   <li>عناية بالنفس تناسب إيقاع يومك</li>
+   <li>اهتمام بالتفاصيل الصغيرة</li>
+   <li>راحة وأجواء مرحّبة</li>
+   <li>احترام لذوقك وتفضيلاتك</li>
+  </ul>
+ </div>
+</div></section>
+
+<section id="offers"><div class="wrap">
+ <span class="eyebrow">عروض تجريبية</span>
+ <h2 class="sec-title">لحظات مميزة تستحقينها</h2>
+ <p class="sec-sub">أمثلة للعرض فقط، بدون أسعار أو خصومات أو تواريخ.</p>
+ <div class="offers" id="off"></div>
+</div></section>
+
+<section id="gallery" style="background:#fff"><div class="wrap">
+ <span class="eyebrow">معرض الجمال</span>
+ <h2 class="sec-title">تفاصيل تلهمك</h2>
+ <p class="sec-sub">تصاميم بصرية تعبيرية بألوان لافيرا، وليست صوراً لصالون حقيقي.</p>
+ <div class="gal" id="gal"></div>
+</div></section>
+
+<section><div class="wrap">
+ <span class="eyebrow">الحجز</span>
+ <h2 class="sec-title">موعدك يبدأ بخطوة بسيطة</h2>
+ <div class="steps">
+  <div class="step"><h3>اختاري الخدمة المناسبة</h3><p>تصفحي الخدمات واختاري ما يناسب مزاجك.</p></div>
+  <div class="step"><h3>تواصلي معنا لتحديد الموعد</h3><p>أرسلي طلبك عبر واتساب وسنتواصل لترتيب الموعد.</p></div>
+  <div class="step"><h3>استعدّي للحظة عناية خاصة</h3><p>خذي وقتك واستمتعي بالتجربة.</p></div>
+ </div>
+ <div style="margin-top:28px"><button class="btn btn-primary" data-wa="مرحباً لافيرا، أرغب في طلب حجز موعد.">اطلبي موعدك</button></div>
+ <p class="note">الطلب عبر واتساب هو طلب موعد فقط وليس تأكيداً للحجز.</p>
+</div></section>
+
+<section class="tests"><div class="wrap">
+ <span class="eyebrow">آراء تجريبية للعرض فقط</span>
+ <h2 class="sec-title">كلمات نتمنى أن نسمعها</h2>
+ <p class="sec-sub">نصوص خيالية للعرض، وليست تقييمات أو آراء عملاء حقيقيين.</p>
+ <div class="tgrid">
+  <div class="tq"><p>«أجواء هادئة وتفاصيل مدروسة.»</p><b>مثال تجريبي</b></div>
+  <div class="tq"><p>«تجربة مريحة وحسيت إني متدلّلة.»</p><b>مثال تجريبي</b></div>
+  <div class="tq"><p>«اهتمام حقيقي بالذوق الشخصي.»</p><b>مثال تجريبي</b></div>
+ </div>
+</div></section>
+
+<section><div class="wrap" style="max-width:820px">
+ <span class="eyebrow">أسئلة شائعة</span>
+ <h2 class="sec-title">نجيب عن أسئلتك</h2>
+ <details><summary>كيف يمكنني حجز موعد؟</summary><p>اضغطي على زر «احجزي موعدك» لإرسال طلب عبر واتساب، وسنتواصل معك لترتيب الموعد.</p></details>
+ <details><summary>هل يمكنني الاستفسار عن الخدمات؟</summary><p>بالطبع. اسألي عن أي خدمة من بطاقة الخدمة وسنوضح لك التفاصيل.</p></details>
+ <details><summary>هل يجب تحديد الخدمة مسبقاً؟</summary><p>يفضّل ذكر الخدمة التي تهمك في رسالتك حتى نرتب الموعد بشكل أسهل.</p></details>
+ <details><summary>كيف يمكنني معرفة تفاصيل العروض؟</summary><p>العروض هنا أمثلة للعرض. اضغطي «اسألي عن تفاصيل الباقة» وسنخبرك بالتفاصيل المتاحة.</p></details>
+ <details><summary>هل يمكن تعديل موعد الحجز؟</summary><p>تواصلي معنا عبر واتساب لمناقشة أي تعديل، ويتم ذلك بحسب الإتاحة.</p></details>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap">
+ <span class="eyebrow">تواصل معنا</span>
+ <h2 class="sec-title">يسعدنا سماعك</h2>
+ <div class="cgrid">
+  <div class="cbox">
+   <h3>طلب موعد</h3>
+   <p>أرسلي لنا رسالة عبر واتساب وسنرد عليك.</p><br>
+   <button class="btn btn-primary" data-wa="مرحباً لافيرا، أريد الاستفسار.">راسلينا على واتساب</button>
+  </div>
+  <div class="cbox">
+   <h3>بيانات العرض التجريبي</h3>
+   <ul><li>العنوان: عنوان تجريبي، القاهرة، مصر</li><li>مواعيد العمل: تُحدد لاحقاً</li><li>الهاتف: يُضاف عند الإعداد</li></ul>
+   <p class="note">هذه البيانات توضيحية وليست معلومات نشاط حقيقي.</p>
+  </div>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <div><b style="color:#fff;font-family:'Reem Kufi';font-size:22px">LAVÉRA</b><br>صفحة عرض تجريبية. جميع المحتويات توضيحية.</div>
+ <div class="soc" aria-label="حسابات التواصل (أماكن مخصصة)"><span>إنستغرام (قريباً)</span><span>فيسبوك (قريباً)</span><span>تيك توك (قريباً)</span></div>
+ <button class="btn btn-ghost sm" style="color:#fff;border-color:#fff" data-wa="مرحباً لافيرا، أرغب في حجز موعد.">احجزي عبر واتساب</button>
+</div></footer>
+
+<button class="btn btn-primary fab" data-wa="مرحباً لافيرا، أرغب في الاستفسار.">واتساب</button>
+
+<div class="modal" id="wa-modal" role="dialog" aria-modal="true" aria-labelledby="wa-t"><div class="mbox">
+ <h3 id="wa-t">معاينة آمنة لرسالة واتساب</h3>
+ <p>في وضع الاختبار لا يتم فتح واتساب ولا الاتصال بأي شخص. هذا ما كان سيُفتح:</p>
+ <code id="wa-url"></code>
+ <p>الرسالة: <b id="wa-msg"></b></p><br>
+ <button class="btn btn-primary" data-close>إغلاق</button>
+</div></div>
+<div class="modal" id="lb" role="dialog" aria-modal="true" aria-labelledby="lb-t"><div class="mbox">
+ <div class="lb-art" id="lb-art"></div><h3 id="lb-t"></h3><br>
+ <button class="btn btn-primary" data-close>إغلاق</button>
+</div></div>
+<div class="toast" id="toast" role="alert"></div>
+
+<script>
+(function(){
+'use strict';
+/* ===== Brand & demo content ===== */
+var IC={'hair': '<svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#392438" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4c4 3-4 6 0 9s-4 5 0 8M12 4c4 3-4 6 0 9s-4 5 0 8M18 4c4 3-4 6 0 9s-4 5 0 8"/></svg>', 'style': '<svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#392438" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 8L20 18M8.5 16L20 6"/></svg>', 'nail': '<svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#392438" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 5 6.500 5 10a5 5 0 0 1-10 0c0-3.500 2-6 5-10z"/></svg>', 'flower': '<svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#392438" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.500"/><path d="M12 9.500C9 5 12 2 12 2s3 3 0 7.500zM12 14.500C15 19 12 22 12 22s-3-3 0-7.500zM9.500 12C5 15 2 12 2 12s3-3 7.500 0zM14.500 12C19 9 22 12 22 12s-3 3-7.500 0z"/></svg>', 'leaf': '<svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#392438" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15zM5 19l8-8"/></svg>', 'lip': '<svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#392438" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="12" width="6" height="9" rx="1"/><path d="M10 12V8l4-5v9"/></svg>', 'eye': '<svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#392438" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>', 'candle': '<svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#392438" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="10" width="8" height="11" rx="1"/><path d="M12 2c2 2 2 4 0 6-2-2-2-4 0-6z"/></svg>', 'sofa': '<svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#392438" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11V8a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v3M3 14a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v4H3zM6 18v2M18 18v2"/></svg>', 'spark': '<svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#392438" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.500 7.500L22 12l-7.500 2.500L12 22l-2.500-7.500L2 12l7.500-2.500z"/></svg>', 'rose': '<svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#392438" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c-5-4-8-7-8-11a4.500 4.500 0 0 1 8-2.800A4.500 4.500 0 0 1 20 10c0 4-3 7-8 11z"/></svg>'};
+
+var STATES={configured:'201000000000',placeholder:'YOUR_WHATSAPP_NUMBER',empty:''};
+var LABELS={configured:'مُفعّل برقم تجريبي',placeholder:'رقم افتراضي (واتساب معطّل)',empty:'رقم فارغ (واتساب معطّل)'};
+var SETUP_MSG='خدمة واتساب غير مفعّلة حالياً، يرجى إعداد رقم التواصل أولاً.';
+var SERVICES=[
+ ['العناية بالشعر','جلسات عناية تمنح شعرك لمسة من النعومة واللمعان.',IC.hair,'#F1DFE2'],
+ ['تصفيف الشعر','إطلالات مصففة بذوقك للمناسبات واليوميات.',IC.style,'#DCC8AD'],
+ ['العناية بالأظافر','أظافر مرتبة وأنيقة بلمسات ناعمة.',IC.nail,'#E7C8CF'],
+ ['المانيكير والباديكير','عناية كاملة لليدين والقدمين في أجواء مريحة.',IC.flower,'#EBD8C2'],
+ ['العناية بالبشرة','لحظات انتعاش وراحة لإطلالة مشرقة.',IC.leaf,'#E3D3DA'],
+ ['المكياج','مكياج يبرز ملامحك بأسلوبك المفضل.',IC.lip,'#D9B3BD'],
+ ['العناية بالرموش والحواجب','تفاصيل صغيرة تصنع فرقاً في الإطلالة.',IC.eye,'#E6D6C0'],
+ ['جلسات العناية والاسترخاء','وقت هادئ لك وحدك لتستعيدي طاقتك.',IC.candle,'#DCCBD3']];
+var OFFERS=[['تجربة العناية بالشعر','لحظات عناية بالشعر بحسب تفضيلك.'],['باقة الأظافر','ترتيب أنيق للأظافر بلمسات تناسبك.'],['تجربة الجمال المتكاملة','مزيج من خدماتنا المفضلة في زيارة واحدة.']];
+var GALLERY=[['صالة استقبال هادئة',IC.sofa,'#EBD8C2','w'],['تصفيف الشعر',IC.style,'#E7C8CF','t'],['فن الأظافر',IC.nail,'#D9B3BD',''],['تنسيقات جمالية',IC.rose,'#DCC8AD',''],['تفاصيل المكياج',IC.lip,'#E3D3DA','w'],['أجواء الاسترخاء',IC.candle,'#DCCBD3','']];
+
+/* ===== Centralized WhatsApp utility (the ONLY place that builds a WhatsApp URL) ===== */
+var WA=(function(){
+ var number=STATES.placeholder, state='placeholder';
+ function normalize(raw){
+  if(typeof raw!=='string')return null;
+  var s=raw.trim(); if(!s)return null;
+  if(!/^\+?[0-9\s\-()]+$/.test(s))return null; /* rejects placeholders & URLs */
+  var d=s.replace(/\D/g,'');
+  if(d.length<10||d.length>15)return null;
+  return d;
+ }
+ function status(){var n=normalize(number);return{enabled:!!n,number:n}}
+ function build(message){
+  var st=status(); if(!st.enabled)return null;
+  return 'https://wa.me/'+st.number+'?text='+encodeURIComponent(message);
+ }
+ function handle(message){
+  var url=build(message);
+  if(!url){toast(SETUP_MSG);return}
+  /* Demo mode: never contact anyone. Show a safe preview instead of opening. */
+  document.getElementById('wa-url').textContent=url;
+  document.getElementById('wa-msg').textContent=message;
+  openModal('wa-modal');
+ }
+ function set(s){state=s;number=STATES[s]}
+ return{status:status,build:build,handle:handle,set:set,get state(){return state}};
+})();
+
+/* ===== UI helpers ===== */
+var lastFocus=null;
+function toast(t){var el=document.getElementById('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(function(){el.classList.remove('on')},4500)}
+function openModal(id){lastFocus=document.activeElement;var m=document.getElementById(id);m.classList.add('on');var b=m.querySelector('button');b&&b.focus()}
+function closeModals(){document.querySelectorAll('.modal.on').forEach(function(m){m.classList.remove('on')});lastFocus&&lastFocus.focus&&lastFocus.focus()}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+/* ===== Render ===== */
+document.getElementById('svc').innerHTML=SERVICES.map(function(s){
+ return '<article class="card"><div class="ph" style="background:linear-gradient(150deg,'+s[3]+',#fff)" aria-hidden="true">'+s[2]+'</div><div class="body"><h3>'+esc(s[0])+'</h3><p>'+esc(s[1])+'</p><button class="btn btn-ghost sm" data-wa="'+esc('مرحباً لافيرا، أرغب في الاستفسار عن خدمة: '+s[0])+'">اطلبي موعداً</button></div></article>';
+}).join('');
+document.getElementById('off').innerHTML=OFFERS.map(function(o){
+ return '<article class="offer"><span class="tag">مثال تجريبي</span><h3>'+esc(o[0])+'</h3><p>'+esc(o[1])+'</p><button class="btn btn-primary sm" data-wa="'+esc('مرحباً لافيرا، أرغب في تفاصيل: '+o[0])+'">اسألي عن تفاصيل الباقة</button></article>';
+}).join('');
+document.getElementById('gal').innerHTML=GALLERY.map(function(g,i){
+ return '<button type="button" class="'+g[3]+'" data-lb="'+i+'" style="background:linear-gradient(150deg,'+g[2]+',#fff)" aria-label="عرض: '+esc(g[0])+'"><i style="font-style:normal;display:grid;place-items:center" aria-hidden="true">'+g[1]+'</i><span>'+esc(g[0])+'</span></button>';
+}).join('');
+
+/* ===== WhatsApp CTA state (reflect, never trust CSS only) ===== */
+function sync(){
+ var on=WA.status().enabled;
+ document.querySelectorAll('[data-wa]').forEach(function(b){
+  b.disabled=false; /* keep focusable so the setup message is reachable */
+  b.setAttribute('aria-disabled',on?'false':'true');
+  b.title=on?'':SETUP_MSG;
+ });
+ document.querySelectorAll('.seg button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.state===WA.state))});
+ document.getElementById('state-label').textContent='الحالة الحالية: '+LABELS[WA.state];
+}
+document.addEventListener('click',function(e){
+ var t=e.target.closest('button,a'); if(!t)return;
+ if(t.dataset.wa!==undefined){e.preventDefault();if(t.getAttribute('aria-disabled')==='true'){toast(SETUP_MSG);return}WA.handle(t.dataset.wa);return}
+ if(t.dataset.state){WA.set(t.dataset.state);sync();return}
+ if(t.dataset.lb!==undefined){var g=GALLERY[+t.dataset.lb];var a=document.getElementById('lb-art');a.style.background='linear-gradient(150deg,'+g[2]+',#fff)';a.innerHTML=g[1];document.getElementById('lb-t').textContent=g[0];openModal('lb');return}
+ if(t.hasAttribute('data-close')){closeModals();return}
+ if(t.tagName==='A'&&t.closest('nav')){nav.classList.remove('on');mb.setAttribute('aria-expanded','false')}
+});
+document.querySelectorAll('.modal').forEach(function(m){m.addEventListener('click',function(e){if(e.target===m)closeModals()})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModals()});
+var nav=document.getElementById('nav'),mb=document.getElementById('menu-btn');
+mb.addEventListener('click',function(){var o=nav.classList.toggle('on');mb.setAttribute('aria-expanded',String(o));mb.setAttribute('aria-label',o?'إغلاق القائمة':'فتح القائمة')});
+sync();
+window.__LAVERA_WA=WA; /* for QA */
+})();
+</script>
+</body>
+</html>
