@@ -49,15 +49,14 @@ nav a:hover{border-color:var(--amber)}
 .pill{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
 .pill span{background:#fff;border:1px solid #e1e4f5;padding:3px 14px;border-radius:999px;font-size:14px;color:#44507a}
 .art{aspect-ratio:1;border-radius:36px;background:linear-gradient(150deg,var(--indigo),#6a68ff);display:grid;place-items:center;position:relative;overflow:hidden}
-.art svg{width:80%}
+
 .tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
 .tabs button{border:1.5px solid #cfd3ee;background:#fff;border-radius:999px;padding:7px 20px;font:600 15px 'IBM Plex Sans Arabic';cursor:pointer;color:var(--ink);min-height:44px}
 .tabs button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .cc{background:#fff;border:1px solid #e6e8f6;border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:.25s}
 .cc:hover{box-shadow:0 18px 34px rgba(27,31,59,.12);transform:translateY(-4px)}
-.cc .im{aspect-ratio:16/9;display:grid;place-items:center}
-.cc .im svg{width:70px;height:70px}
+.cc .im{aspect-ratio:16/9;overflow:hidden;background:var(--mist)}.cc .im img{width:100%;height:100%;object-fit:cover;transition:.5s}.cc:hover .im img{transform:scale(1.05)}
 .cc .b{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
 .cc h3{font-size:20px}.cc p{color:var(--g);font-size:15.5px;flex:1}
 .meta{display:flex;gap:8px;flex-wrap:wrap}
@@ -140,17 +139,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;
   </div>
   <div class="pill"><span>تعلّم في وقتك</span><span>شرح مبسط</span><span>تطبيق عملي</span></div>
  </div>
- <div class="art" role="img" aria-label="رسم لشاشة تعليمية وكتاب ونجمة بألوان نبراس">
-  <svg viewBox="0 0 320 300" aria-hidden="true">
-   <rect x="40" y="50" width="240" height="160" rx="14" fill="#fff"/>
-   <rect x="56" y="66" width="130" height="14" rx="7" fill="#3D3BF3"/>
-   <rect x="56" y="92" width="190" height="8" rx="4" fill="#C9CCF7"/><rect x="56" y="108" width="160" height="8" rx="4" fill="#C9CCF7"/>
-   <rect x="56" y="134" width="208" height="56" rx="10" fill="#EEF0FF"/>
-   <path d="M120 150l36 12-36 12z" fill="#3D3BF3"/>
-   <path d="M60 232h200l-10 18H70z" fill="#1B1F3B" opacity=".35"/>
-   <path d="M250 40l8 18 18 8-18 8-8 18-8-18-18-8 18-8z" fill="#FFB400"/>
-   <circle cx="50" cy="40" r="6" fill="#FFB400"/>
-  </svg>
+ <div class="art" >
+  <img src="https://images.pexels.com/photos/4841634/pexels-photo-4841634.jpeg?auto=compress&cs=tinysrgb&w=1000&h=1000&fit=crop" width="1000" height="1000" alt="صورة توضيحية لشخص يتعلم أونلاين على لاب توب" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0">
  </div>
 </div></section>
 
@@ -227,7 +217,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;
 </div></section>
 </main>
 <footer><div class="wrap">
- <div><b style="color:#fff;font-size:22px">نبراس NIBRAS</b><br>صفحة عرض تجريبية. المحتوى توضيحي.</div>
+ <div><b style="color:#fff;font-size:22px">نبراس NIBRAS</b><br>صفحة عرض تجريبية. المحتوى توضيحي. الصور من Pexels (ترخيص مجاني) وهي لأغراض التوضيح ولا تمثل متعلمين أو مدربين حقيقيين في نبراس.</div>
  <div class="soc"><span>يوتيوب (قريباً)</span><span>فيسبوك (قريباً)</span><span>تيك توك (قريباً)</span></div>
 </div></footer>
 <button class="btn btn-a fab" data-wa="مرحباً نبراس، أريد الاستفسار.">واتساب</button>
@@ -251,23 +241,24 @@ var P={
  lang:'<path d="M4 5h10M9 3v2M6 5c1 4 4 7 7 8M12 5c-1 4-4 7-8 9M14 21l4-10 4 10M15.500 18h5"/>',
  mkt:'<path d="M3 11v3l12 5V6zM15 9a4 4 0 0 1 0 6M6 15l1 5h3l-1-4"/>',
  work:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/>'};
+var PX=function(i,w,h){return 'https://images.pexels.com/photos/'+i+'/pexels-photo-'+i+'.jpeg?auto=compress&cs=tinysrgb&w='+w+'&h='+h+'&fit=crop'};
 var CATS=['الكل','برمجة','تصميم','لغات','تسويق','مهارات عمل'];
 var C=[
- ['أساسيات تصميم المواقع','تصميم','تعلّم تخطيط صفحة وألوان وخطوط عربية.','design','#E3E4FF','مبتدئ'],
- ['مدخل إلى البرمجة','برمجة','افهم المنطق وأساسيات الكتابة البرمجية خطوة بخطوة.','code','#DDEBFF','مبتدئ'],
- ['صفحات ويب بـ HTML وCSS','برمجة','ابنِ صفحتك الأولى واجعلها مناسبة للموبايل.','code','#E0E7FF','مبتدئ'],
- ['محادثة إنجليزية للعمل','لغات','عبارات ومواقف تساعدك في بيئة العمل.','lang','#FFF1CC','متوسط'],
- ['أساسيات التسويق الرقمي','تسويق','افهم الجمهور والمحتوى والقنوات المختلفة.','mkt','#FFE6D5','مبتدئ'],
- ['كتابة المحتوى التسويقي','تسويق','اكتب رسائل واضحة تناسب جمهورك.','mkt','#FFE0E6','متوسط'],
- ['مهارات التواصل في العمل','مهارات عمل','تواصل أفضل مع الفريق والعملاء.','work','#DFF5EA','مبتدئ'],
- ['إدارة الوقت والإنتاجية','مهارات عمل','تنظيم المهام وترتيب الأولويات.','work','#E4F2D9','مبتدئ'],
- ['أساسيات تصميم الهوية','تصميم','ابنِ هوية بصرية بسيطة ومتسقة.','design','#EDE3FF','متوسط']];
+ ['أساسيات تصميم المواقع','تصميم','تعلّم تخطيط صفحة وألوان وخطوط عربية.',16313504,'#E3E4FF','مبتدئ'],
+ ['مدخل إلى البرمجة','برمجة','افهم المنطق وأساسيات الكتابة البرمجية خطوة بخطوة.',3862142,'#DDEBFF','مبتدئ'],
+ ['صفحات ويب بـ HTML وCSS','برمجة','ابنِ صفحتك الأولى واجعلها مناسبة للموبايل.',5483077,'#E0E7FF','مبتدئ'],
+ ['محادثة إنجليزية للعمل','لغات','عبارات ومواقف تساعدك في بيئة العمل.',4440715,'#FFF1CC','متوسط'],
+ ['أساسيات التسويق الرقمي','تسويق','افهم الجمهور والمحتوى والقنوات المختلفة.',6476246,'#FFE6D5','مبتدئ'],
+ ['كتابة المحتوى التسويقي','تسويق','اكتب رسائل واضحة تناسب جمهورك.',36950612,'#FFE0E6','متوسط'],
+ ['مهارات التواصل في العمل','مهارات عمل','تواصل أفضل مع الفريق والعملاء.',32082430,'#DFF5EA','مبتدئ'],
+ ['إدارة الوقت والإنتاجية','مهارات عمل','تنظيم المهام وترتيب الأولويات.',30167059,'#E4F2D9','مبتدئ'],
+ ['أساسيات تصميم الهوية','تصميم','ابنِ هوية بصرية بسيطة ومتسقة.',28914897,'#EDE3FF','متوسط']];
 function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 var cur='الكل';
 function render(){
  document.getElementById('tabs').innerHTML=CATS.map(function(c){return '<button type="button" data-cat="'+esc(c)+'" aria-pressed="'+(c===cur)+'">'+esc(c)+'</button>'}).join('');
  document.getElementById('cg').innerHTML=C.filter(function(x){return cur==='الكل'||x[1]===cur}).map(function(x){
-  return '<article class="cc"><div class="im" style="background:'+x[4]+'">'+ic(P[x[3]],'#2B29C9')+'</div><div class="b"><div class="meta"><span class="tag d">مثال تجريبي</span><span class="tag">'+esc(x[1])+'</span><span class="tag">'+esc(x[5])+'</span></div><h3>'+esc(x[0])+'</h3><p>'+esc(x[2])+'</p><button class="btn btn-p sm" data-wa="'+esc('مرحباً نبراس، أريد الاستفسار عن كورس: '+x[0])+'">اسأل عن هذا الكورس</button></div></article>'}).join('');
+  return '<article class="cc"><div class="im"><img src="'+PX(x[3],640,360)+'" width="640" height="360" loading="lazy" alt="'+esc(x[0])+' (صورة توضيحية)"></div><div class="b"><div class="meta"><span class="tag d">مثال تجريبي</span><span class="tag">'+esc(x[1])+'</span><span class="tag">'+esc(x[5])+'</span></div><h3>'+esc(x[0])+'</h3><p>'+esc(x[2])+'</p><button class="btn btn-p sm" data-wa="'+esc('مرحباً نبراس، أريد الاستفسار عن كورس: '+x[0])+'">اسأل عن هذا الكورس</button></div></article>'}).join('');
  sync();
 }
 /* Centralized WhatsApp utility: the only place a WhatsApp URL is built */
