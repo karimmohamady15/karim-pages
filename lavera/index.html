@@ -53,7 +53,7 @@ nav a:hover{border-color:var(--rose)}
 .hero p.lead{font-size:19px;color:#5b4d58;max-width:520px;margin-bottom:30px}
 .hero .acts{display:flex;gap:14px;flex-wrap:wrap}
 .hero-art{position:relative;aspect-ratio:4/5;border-radius:220px 220px 28px 28px;overflow:hidden;background:linear-gradient(160deg,var(--champ),var(--rose) 60%,var(--mauve));box-shadow:0 30px 60px rgba(57,36,56,.22)}
-.hero-art svg{position:absolute;inset:0;width:100%;height:100%}
+
 .badge{position:absolute;inset-inline-start:-10px;bottom:40px;background:var(--ivory);border-radius:16px;padding:12px 18px;box-shadow:0 14px 30px rgba(57,36,56,.18);font-weight:600;color:var(--plum);font-size:15px}
 /* strip */
 .strip{background:var(--plum);color:var(--ivory);padding:28px 0}
@@ -64,7 +64,7 @@ nav a:hover{border-color:var(--rose)}
 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
 .card{background:#fff;border-radius:var(--r);overflow:hidden;border:1px solid rgba(128,103,119,.16);box-shadow:0 8px 24px rgba(57,36,56,.06);display:flex;flex-direction:column;transition:.3s}
 .card:hover{transform:translateY(-6px);box-shadow:0 18px 36px rgba(57,36,56,.14)}
-.card .ph{aspect-ratio:4/3;display:grid;place-items:center}.card .ph svg{width:64px;height:64px}
+.card .ph{aspect-ratio:4/3;overflow:hidden;background:var(--champ)}.card .ph img{width:100%;height:100%;object-fit:cover;transition:.5s}.card:hover .ph img{transform:scale(1.05)}
 .card .body{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
 .card h3{font-size:21px}
 .card p{color:#5b4d58;font-size:15.5px;flex:1}
@@ -72,7 +72,7 @@ nav a:hover{border-color:var(--rose)}
 .about{background:#fff}
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
 .about-art{aspect-ratio:1;border-radius:28px;background:conic-gradient(from 200deg,var(--champ),var(--rose),var(--mauve),var(--champ));position:relative;overflow:hidden}
-.about-art::after{content:"L";font-family:'Reem Kufi';font-size:180px;color:rgba(250,246,241,.9);position:absolute;inset:0;display:grid;place-items:center}
+
 .vals{display:grid;gap:12px;margin-top:22px;list-style:none}
 .vals li{padding-inline-start:30px;position:relative}
 .vals li::before{content:"✦";position:absolute;inset-inline-start:0;color:var(--rose)}
@@ -83,7 +83,7 @@ nav a:hover{border-color:var(--rose)}
 .offer h3{font-size:24px}
 /* gallery */
 .gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:170px;gap:14px}
-.gal button svg{width:56px;height:56px}.gal button{border:0;border-radius:16px;cursor:pointer;display:grid;place-items:center;font-size:40px;transition:.3s;position:relative;overflow:hidden}
+.gal button img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.gal button::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(30,18,30,.6))}.gal button span{z-index:1}.gal button{border:0;border-radius:16px;cursor:pointer;background:var(--champ);transition:.3s;position:relative;overflow:hidden}
 .gal button:hover{transform:scale(1.02)}
 .gal button span{position:absolute;bottom:10px;inset-inline:10px;font:600 14px 'Cairo';color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.4)}
 .gal .w{grid-column:span 2}.gal .t{grid-row:span 2}
@@ -124,7 +124,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;
 .mbox code{display:block;direction:ltr;text-align:left;background:#fff;border:1px solid var(--champ);border-radius:10px;padding:10px;word-break:break-all;font-size:13px;margin:6px 0 12px}
 .toast{position:fixed;inset-inline:16px;bottom:78px;margin-inline:auto;max-width:460px;background:var(--plum);color:#fff;padding:14px 18px;border-radius:14px;z-index:120;display:none;text-align:center;box-shadow:0 14px 30px rgba(0,0,0,.3)}
 .toast.on{display:block}
-.lb-art svg{width:110px;height:110px}.lb-art{aspect-ratio:4/3;border-radius:16px;display:grid;place-items:center;font-size:90px;margin-bottom:14px}
+.lb-art{aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:var(--champ);margin-bottom:14px}
 @media(max-width:1020px){.cards{grid-template-columns:repeat(2,1fr)}.offers,.steps,.tgrid{grid-template-columns:1fr}.gal{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:860px){
  nav{position:fixed;inset:72px 0 auto 0;background:var(--ivory);border-bottom:1px solid var(--champ);display:none;padding:16px 4%}
@@ -185,16 +185,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;
     <a class="btn btn-ghost" href="#services">اكتشفي خدماتنا</a>
    </div>
   </div>
-  <div style="position:relative"><div class="hero-art" role="img" aria-label="رسم تعبيري أنيق لوجه امرأة بخطوط ناعمة بألوان لافيرا">
-   <svg viewBox="0 0 400 500" aria-hidden="true">
-    <defs><radialGradient id="g1" cx="50%" cy="38%" r="60%"><stop offset="0" stop-color="#FAF6F1"/><stop offset="1" stop-color="#DCC8AD"/></radialGradient></defs>
-    <circle cx="200" cy="210" r="120" fill="url(#g1)" opacity=".95"/>
-    <path d="M110 200c0-90 60-130 120-120 60 10 70 70 60 130-8-50-40-70-90-70s-80 20-90 60z" fill="#392438"/>
-    <path d="M120 420c10-90 50-130 80-130s70 40 80 130z" fill="#392438" opacity=".9"/>
-    <path d="M170 215q12 8 24 0M214 215q12 8 24 0" stroke="#392438" stroke-width="4" fill="none" stroke-linecap="round"/>
-    <path d="M180 265q22 16 44 0" stroke="#C58E9A" stroke-width="7" fill="none" stroke-linecap="round"/>
-    <circle cx="90" cy="90" r="6" fill="#FAF6F1"/><circle cx="330" cy="130" r="4" fill="#FAF6F1"/><circle cx="310" cy="400" r="8" fill="#FAF6F1" opacity=".7"/>
-   </svg>
+  <div style="position:relative"><div class="hero-art" >
+   <img src="https://images.pexels.com/photos/7750091/pexels-photo-7750091.jpeg?auto=compress&cs=tinysrgb&w=1000&h=1250&fit=crop" width="1000" height="1250" alt="صورة توضيحية لصالة تجميل أنيقة" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
    </div>
   <span class="badge">عناية بالتفاصيل</span>
  </div>
@@ -212,7 +204,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;
 </div></section>
 
 <section class="about" id="about"><div class="wrap about-grid">
- <div class="about-art" role="img" aria-label="تصميم زخرفي بحرف L بألوان لافيرا"></div>
+ <div class="about-art"><img src="https://images.pexels.com/photos/6724539/pexels-photo-6724539.jpeg?auto=compress&cs=tinysrgb&w=900&h=900&fit=crop" width="900" height="900" loading="lazy" alt="صورة توضيحية لأجواء عناية هادئة بالشموع" style="width:100%;height:100%;object-fit:cover"></div>
  <div>
   <span class="eyebrow">من نحن</span>
   <h2 class="sec-title">الجمال يبدأ من لحظتك الخاصة</h2>
@@ -292,7 +284,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;
 </main>
 
 <footer><div class="wrap">
- <div><b style="color:#fff;font-family:'Reem Kufi';font-size:22px">LAVÉRA</b><br>صفحة عرض تجريبية. جميع المحتويات توضيحية.</div>
+ <div><b style="color:#fff;font-family:'Reem Kufi';font-size:22px">LAVÉRA</b><br>صفحة عرض تجريبية. جميع المحتويات توضيحية. الصور من Pexels (ترخيص مجاني) وهي لأغراض التوضيح ولا تمثل أشخاصاً أو مكاناً حقيقياً في لافيرا.</div>
  <div class="soc" aria-label="حسابات التواصل (أماكن مخصصة)"><span>إنستغرام (قريباً)</span><span>فيسبوك (قريباً)</span><span>تيك توك (قريباً)</span></div>
  <button class="btn btn-ghost sm" style="color:#fff;border-color:#fff" data-wa="مرحباً لافيرا، أرغب في حجز موعد.">احجزي عبر واتساب</button>
 </div></footer>
@@ -320,18 +312,19 @@ var IC={'hair': '<svg viewBox="0 0 24 24" width="56" height="56" fill="none" str
 
 var STATES={configured:'201000000000',placeholder:'YOUR_WHATSAPP_NUMBER',empty:''};
 var LABELS={configured:'مُفعّل برقم تجريبي',placeholder:'رقم افتراضي (واتساب معطّل)',empty:'رقم فارغ (واتساب معطّل)'};
+var PX=function(i,w,h){return 'https://images.pexels.com/photos/'+i+'/pexels-photo-'+i+'.jpeg?auto=compress&cs=tinysrgb&w='+w+'&h='+h+'&fit=crop'};
 var SETUP_MSG='خدمة واتساب غير مفعّلة حالياً، يرجى إعداد رقم التواصل أولاً.';
 var SERVICES=[
- ['العناية بالشعر','جلسات عناية تمنح شعرك لمسة من النعومة واللمعان.',IC.hair,'#F1DFE2'],
- ['تصفيف الشعر','إطلالات مصففة بذوقك للمناسبات واليوميات.',IC.style,'#DCC8AD'],
- ['العناية بالأظافر','أظافر مرتبة وأنيقة بلمسات ناعمة.',IC.nail,'#E7C8CF'],
- ['المانيكير والباديكير','عناية كاملة لليدين والقدمين في أجواء مريحة.',IC.flower,'#EBD8C2'],
- ['العناية بالبشرة','لحظات انتعاش وراحة لإطلالة مشرقة.',IC.leaf,'#E3D3DA'],
- ['المكياج','مكياج يبرز ملامحك بأسلوبك المفضل.',IC.lip,'#D9B3BD'],
- ['العناية بالرموش والحواجب','تفاصيل صغيرة تصنع فرقاً في الإطلالة.',IC.eye,'#E6D6C0'],
- ['جلسات العناية والاسترخاء','وقت هادئ لك وحدك لتستعيدي طاقتك.',IC.candle,'#DCCBD3']];
+ ['العناية بالشعر','جلسات عناية تمنح شعرك لمسة من النعومة واللمعان.',4783330,'#F1DFE2'],
+ ['تصفيف الشعر','إطلالات مصففة بذوقك للمناسبات واليوميات.',28863315,'#DCC8AD'],
+ ['العناية بالأظافر','أظافر مرتبة وأنيقة بلمسات ناعمة.',34930141,'#E7C8CF'],
+ ['المانيكير والباديكير','عناية كاملة لليدين والقدمين في أجواء مريحة.',5871922,'#EBD8C2'],
+ ['العناية بالبشرة','لحظات انتعاش وراحة لإطلالة مشرقة.',6560324,'#E3D3DA'],
+ ['المكياج','مكياج يبرز ملامحك بأسلوبك المفضل.',8129899,'#D9B3BD'],
+ ['العناية بالرموش والحواجب','تفاصيل صغيرة تصنع فرقاً في الإطلالة.',18809795,'#E6D6C0'],
+ ['جلسات العناية والاسترخاء','وقت هادئ لك وحدك لتستعيدي طاقتك.',6811732,'#DCCBD3']];
 var OFFERS=[['تجربة العناية بالشعر','لحظات عناية بالشعر بحسب تفضيلك.'],['باقة الأظافر','ترتيب أنيق للأظافر بلمسات تناسبك.'],['تجربة الجمال المتكاملة','مزيج من خدماتنا المفضلة في زيارة واحدة.']];
-var GALLERY=[['صالة استقبال هادئة',IC.sofa,'#EBD8C2','w'],['تصفيف الشعر',IC.style,'#E7C8CF','t'],['فن الأظافر',IC.nail,'#D9B3BD',''],['تنسيقات جمالية',IC.rose,'#DCC8AD',''],['تفاصيل المكياج',IC.lip,'#E3D3DA','w'],['أجواء الاسترخاء',IC.candle,'#DCCBD3','']];
+var GALLERY=[['صالة استقبال هادئة',7750099,'w','أجواء الصالة'],['تصفيف الشعر',28863315,'t','تصفيف'],['فن الأظافر',5871922,'',''],['تفاصيل الاسترخاء',6724539,'',''],['مساحة عمل أنيقة',7755155,'w',''],['أجواء هادئة',4974566,'','']];
 
 /* ===== Centralized WhatsApp utility (the ONLY place that builds a WhatsApp URL) ===== */
 var WA=(function(){
@@ -370,13 +363,13 @@ function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&
 
 /* ===== Render ===== */
 document.getElementById('svc').innerHTML=SERVICES.map(function(s){
- return '<article class="card"><div class="ph" style="background:linear-gradient(150deg,'+s[3]+',#fff)" aria-hidden="true">'+s[2]+'</div><div class="body"><h3>'+esc(s[0])+'</h3><p>'+esc(s[1])+'</p><button class="btn btn-ghost sm" data-wa="'+esc('مرحباً لافيرا، أرغب في الاستفسار عن خدمة: '+s[0])+'">اطلبي موعداً</button></div></article>';
+ return '<article class="card"><div class="ph"><img src="'+PX(s[2],640,480)+'" width="640" height="480" loading="lazy" alt="'+esc(s[0])+' (صورة توضيحية)"></div><div class="body"><h3>'+esc(s[0])+'</h3><p>'+esc(s[1])+'</p><button class="btn btn-ghost sm" data-wa="'+esc('مرحباً لافيرا، أرغب في الاستفسار عن خدمة: '+s[0])+'">اطلبي موعداً</button></div></article>';
 }).join('');
 document.getElementById('off').innerHTML=OFFERS.map(function(o){
  return '<article class="offer"><span class="tag">مثال تجريبي</span><h3>'+esc(o[0])+'</h3><p>'+esc(o[1])+'</p><button class="btn btn-primary sm" data-wa="'+esc('مرحباً لافيرا، أرغب في تفاصيل: '+o[0])+'">اسألي عن تفاصيل الباقة</button></article>';
 }).join('');
 document.getElementById('gal').innerHTML=GALLERY.map(function(g,i){
- return '<button type="button" class="'+g[3]+'" data-lb="'+i+'" style="background:linear-gradient(150deg,'+g[2]+',#fff)" aria-label="عرض: '+esc(g[0])+'"><i style="font-style:normal;display:grid;place-items:center" aria-hidden="true">'+g[1]+'</i><span>'+esc(g[0])+'</span></button>';
+ return '<button type="button" class="'+g[2]+'" data-lb="'+i+'" aria-label="عرض: '+esc(g[0])+'"><img src="'+PX(g[1],720,540)+'" loading="lazy" alt="'+esc(g[0])+' (صورة توضيحية)"><span>'+esc(g[0])+'</span></button>';
 }).join('');
 
 /* ===== WhatsApp CTA state (reflect, never trust CSS only) ===== */
@@ -394,7 +387,7 @@ document.addEventListener('click',function(e){
  var t=e.target.closest('button,a'); if(!t)return;
  if(t.dataset.wa!==undefined){e.preventDefault();if(t.getAttribute('aria-disabled')==='true'){toast(SETUP_MSG);return}WA.handle(t.dataset.wa);return}
  if(t.dataset.state){WA.set(t.dataset.state);sync();return}
- if(t.dataset.lb!==undefined){var g=GALLERY[+t.dataset.lb];var a=document.getElementById('lb-art');a.style.background='linear-gradient(150deg,'+g[2]+',#fff)';a.innerHTML=g[1];document.getElementById('lb-t').textContent=g[0];openModal('lb');return}
+ if(t.dataset.lb!==undefined){var g=GALLERY[+t.dataset.lb];var a=document.getElementById('lb-art');a.innerHTML='<img src="'+PX(g[1],1200,900)+'" alt="'+esc(g[0])+' (صورة توضيحية)" style="width:100%;height:100%;object-fit:cover;border-radius:16px">';document.getElementById('lb-t').textContent=g[0];openModal('lb');return}
  if(t.hasAttribute('data-close')){closeModals();return}
  if(t.tagName==='A'&&t.closest('nav')){nav.classList.remove('on');mb.setAttribute('aria-expanded','false')}
 });
